@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lucky Aura - Lucky Draws</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lucky Aura</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#f5f6f8;color:#1f2937}
 header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff;box-shadow:0 2px 8px #0001;position:sticky;top:0;z-index:10}
 header a{font-weight:800;font-size:22px;color:#16a34a;text-decoration:none}
@@ -33,7 +33,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #d1d5db;border-ra
 .overlay h1,.overlay h2{margin:6px 0}.overlay p,.overlay a{font-size:16px}.overlay a{color:#16a34a}
 footer{text-align:center;padding:24px 10px;font-size:13px}footer a{margin:0 6px;color:#555}
 
-.hero{padding:34px 16px 40px}.hero h1{font-size:30px}
+.hero{padding:24px 16px}.hero h1{font-size:24px}
 .trust{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}.trust span{background:#ffffff30;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600}
 h2.sec{text-align:center;margin:26px 0 4px;font-size:22px}.subsec{text-align:center;color:#6b7280;font-size:13px;margin:0 0 6px}
 .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:1100px;margin:12px auto;padding:0 14px}
@@ -48,16 +48,7 @@ table.specs{width:100%;border-collapse:collapse;font-size:14px}table.specs td{pa
 .back{display:inline-block;margin:0 0 10px;color:#16a34a;text-decoration:none;font-weight:600}
 .pricebar{display:flex;justify-content:space-between;align-items:center}
 footer .brand{font-weight:800;color:#16a34a;font-size:18px;margin-bottom:6px}
-</style></head><body>
-<header><a href="index.html">🍀 Lucky Aura</a><div id="auth"></div></header>
-<div class="hero"><h1>Win Amazing Prizes</h1><p>Pakistan ki trusted Lucky Draw website</p>
-<div class="trust"><span>✔ Verified Payments</span><span>✔ Public Winner Announcement</span><span>✔ Secure Google Login</span></div></div>
-<h2 class="sec">How It Works</h2><p class="subsec">Sirf 4 aasan steps</p>
-<div class="steps"><div class="step"><b>1️⃣</b><h4>Login</h4><p>Google se login karein</p></div><div class="step"><b>2️⃣</b><h4>Choose Prize</h4><p>Apna pasandida product chunein</p></div><div class="step"><b>3️⃣</b><h4>Pay &amp; Upload</h4><p>Payment karke screenshot dein</p></div><div class="step"><b>4️⃣</b><h4>Win</h4><p>Winner website par announce hoga</p></div></div>
-<h2 class="sec">Live Lucky Draws</h2><p class="subsec">Abhi participate karein</p>
-<div class="grid" id="grid"><p class="small center" style="grid-column:1/-1">Loading...</p></div>
-<footer><div class="brand">🍀 Lucky Aura</div><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="rules.html">Lucky Draw Rules</a><a href="refund.html">Refund Policy</a><p class="small">© Lucky Aura. All rights reserved.</p></footer>
-<script type="module">
+</style></head><body><header><a href="index.html">🍀 Lucky Aura</a><div id="auth"></div></header><div class="hero"><h1>Lucky Aura</h1><p>Participate in Lucky Draws &amp; Win Prizes</p></div><div class="grid" id="grid"></div><footer><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="rules.html">Lucky Draw Rules</a><a href="refund.html">Refund Policy</a></footer><script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const SUPABASE_URL = "YAHAN_PROJECT_URL";
 const SUPABASE_KEY = "YAHAN_ANON_PUBLIC_KEY";
@@ -89,13 +80,16 @@ const user = await renderNav();
 const bought = await myPurchases(user);
 const posts = await (await fetch("posts.json?v="+Date.now())).json();
 document.getElementById("grid").innerHTML = posts.map(p=>{
-  let btn=`<a class="btn" href="${p.link}">Buy Now</a>`;
-  if(p.winner) btn=`<a class="btn gray" href="${p.link}">Winner Announced</a>`;
-  else if(bought[p.id]) btn=`<a class="btn gray" href="${p.link}">Processing</a>`;
-  return `<div class="card"><a href="${p.link}" class="imgwrap" style="display:block"><span class="badge">Participate • ${p.participants}</span>
-    <img src="${p.images[0]}" alt="${p.short}">${p.winner?`<div class="wtag">🏆 Winner ${p.winner}</div>`:""}</a>
-    <h3>${p.short}</h3><p class="price">Price ${p.price}</p>
-    <div class="meta"><span class="pill">Expire in: ${p.expireIn}</span><span class="pill">Winner in: ${p.winnerIn}</span></div>${btn}</div>`;
+  const id=p.file.replace(".html","");
+  let label="Buy Now", cls="btn";
+  if(p.winner){label="Winner Announced";cls="btn gray";}
+  else if(bought[id]){label="Processing";cls="btn gray";}
+  return `<a class="card" href="${p.file}" style="text-decoration:none;color:inherit;display:block">
+    <div class="imgwrap"><span class="badge">Participate • ${p.participants}</span><img src="${p.image}" alt="${p.title}">
+    ${p.winner?`<div class="wtag">🏆 Winner ${p.winner}</div>`:""}</div>
+    <h3>${p.title}</h3><p class="price">Price ${p.price}</p>
+    <p class="small">Expire in: ${p.expireIn} • Winner Announce in: ${p.winnerIn}</p>
+    <span class="${cls}">${label}</span></a>`;
 }).join("");
 
 </script></body></html>
