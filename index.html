@@ -48,14 +48,22 @@ table.specs{width:100%;border-collapse:collapse;font-size:14px}table.specs td{pa
 .back{display:inline-block;margin:0 0 10px;color:#16a34a;text-decoration:none;font-weight:600}
 .pricebar{display:flex;justify-content:space-between;align-items:center}
 footer .brand{font-weight:800;color:#16a34a;font-size:18px;margin-bottom:6px}
-.pager{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 14px 20px}.pg{display:flex;align-items:center;justify-content:center;text-decoration:none;min-width:40px;height:40px;border:1px solid #d1d5db;background:#fff;border-radius:10px;font-size:15px;font-weight:700;color:#374151}.pg.on{background:#16a34a;color:#fff;border-color:#16a34a}</style></head><body>
-<header><a href="index.html">🍀 Lucky Aura</a><div id="auth"></div></header>
-<div class="hero"><h1>Lucky Aura</h1><p>Participate in Lucky Draws &amp; Win Prizes</p></div>
-<div class="grid" id="grid"></div><div class="pager" id="pager"></div>
-<footer><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="rules.html">Lucky Draw Rules</a><a href="refund.html">Refund Policy</a></footer>
-<script>
-var SUPABASE_URL="YAHAN_PROJECT_URL", SUPABASE_KEY="YAHAN_ANON_PUBLIC_KEY";
-var allPosts=[], bought={};
+</style></head><body><header><a href="index.html">🍀 Lucky Aura</a><div id="auth"><button id="li" onclick="doLogin()">Login</button></div></header><div class="hero"><h1>Lucky Aura</h1><p>Participate in Lucky Draws &amp; Win Prizes</p></div><div class="grid" id="grid"></div><div class="pager" id="pager"></div><footer><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="rules.html">Lucky Draw Rules</a><a href="refund.html">Refund Policy</a></footer><script>
+var SUPABASE_URL="https://jjqgsltolbngsprwhfpe.supabase.co", SUPABASE_KEY="sb_publishable_Es7DzPvHJL_EX3M0AL7wPw_fA8cU6Vk";
+var sb=null, user=null, bought={};
+function keysSet(){return SUPABASE_URL.indexOf("http")===0 && SUPABASE_KEY.indexOf("YAHAN")<0;}
+function doLogin(){
+  if(!sb){alert(keysSet()?"Login load ho raha hai, thori der baad try karein.":"Supabase keys abhi set nahi hain.");return;}
+  sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href}});
+}
+function drawAuth(){
+  var el=document.getElementById("auth");
+  if(user){el.innerHTML='<span>'+user.email+'</span> <button id="lo">Logout</button>';
+    document.getElementById("lo").onclick=function(){sb.auth.signOut().then(function(){location.reload();});};}
+  else{el.innerHTML='<button id="li">Login</button>';document.getElementById("li").onclick=doLogin;}
+}
+
+var allPosts=[];
 function getPage(){var n=parseInt(new URLSearchParams(location.search).get("page")||"1",10);return n>0?n:1;}
 function createCard(p){
   var id=(p.file||"").replace(".html","");
@@ -77,15 +85,24 @@ function renderPage(){
     a.href=u.pathname+u.search;a.textContent=i;pager.appendChild(a);}}
 }
 fetch("post.json?v="+Date.now()).then(function(r){return r.json();}).then(function(d){allPosts=Array.isArray(d)?d:[d];renderPage();})
-.catch(function(e){document.getElementById("grid").innerHTML='<p style="grid-column:1/-1;text-align:center;color:#c00">post.json load nahi hui. File ka naam post.json aur uska format check karein.</p>';});
+.catch(function(e){console.error(e);document.getElementById("grid").innerHTML='<p style="grid-column:1/-1;text-align:center;color:#c00">post.json load nahi hui. File ka naam post.json aur uska format check karein.</p>';});
+
+window.onAuthReady=function(){renderPage();};
 </script>
 <script type="module">
+async function load(){
+  var urls=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm","https://esm.sh/@supabase/supabase-js@2","https://unpkg.com/@supabase/supabase-js@2/dist/module/index.js"];
+  for(const u of urls){ try{ return await import(u);}catch(e){} }
+  return null;
+}
 try{
- const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
- const sb=createClient(SUPABASE_URL,SUPABASE_KEY);
- const {data}=await sb.auth.getUser(); const user=data.user; const el=document.getElementById("auth");
- if(user){el.innerHTML='<span>'+user.email+'</span> <button id="lo">Logout</button>';document.getElementById("lo").onclick=async()=>{await sb.auth.signOut();location.reload();};
-   const r=await sb.from("purchases").select("post_id,status").eq("user_id",user.id);(r.data||[]).forEach(x=>bought[x.post_id]=x.status);renderPage();}
- else{el.innerHTML='<button id="li">Login with Google</button>';document.getElementById("li").onclick=()=>sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href}});}
+  if(keysSet()){
+    const m=await load();
+    if(m){ sb=m.createClient(SUPABASE_URL,SUPABASE_KEY);
+      const r=await sb.auth.getUser(); user=r.data.user||null;
+      if(user){const p=await sb.from("purchases").select("post_id,status").eq("user_id",user.id);(p.data||[]).forEach(function(x){bought[x.post_id]=x.status;});}
+    }
+  }
 }catch(e){console.error(e);}
+drawAuth(); if(window.onAuthReady) window.onAuthReady();
 </script></body></html>
