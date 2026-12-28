@@ -48,119 +48,120 @@ table.specs{width:100%;border-collapse:collapse;font-size:14px}table.specs td{pa
 .back{display:inline-block;margin:0 0 10px;color:#16a34a;text-decoration:none;font-weight:600}
 .pricebar{display:flex;justify-content:space-between;align-items:center}
 footer .brand{font-weight:800;color:#16a34a;font-size:18px;margin-bottom:6px}
-</style></head><body><header><a href="index.html">🍀 Lucky Aura</a><div id="auth"></div></header><main><a class="back" href="index.html">← Back</a>
+.slider{width:100%;max-width:320px;margin:0 auto}.slider img{aspect-ratio:1/1;width:100%;height:auto;object-fit:cover}@media(min-width:768px){.slider{max-width:420px}}.dots{max-width:420px;margin:8px auto}</style></head><body><header><a href="index.html">🍀 Lucky Aura</a><div id="auth"><button id="li" onclick="doLogin()">Login</button></div></header><main><a class="back" href="index.html">← Back</a>
 <div id="content">
-<!-- PHOTOS: neeche apni Postimages ki links lagayein -->
+<!-- PHOTOS: apni Postimages ki links yahan lagayein -->
 <div class="slider" id="slider"><img src="https://placehold.co/900x900/16a34a/ffffff/png?text=Apple+Watch+1" alt="Apple Watch Series 9 (GPS, 45mm)"><img src="https://placehold.co/900x900/16a34a/ffffff/png?text=Apple+Watch+2" alt="Apple Watch Series 9 (GPS, 45mm)"><img src="https://placehold.co/900x900/16a34a/ffffff/png?text=Apple+Watch+3" alt="Apple Watch Series 9 (GPS, 45mm)"><img src="https://placehold.co/900x900/16a34a/ffffff/png?text=Apple+Watch+4" alt="Apple Watch Series 9 (GPS, 45mm)"></div>
 <div class="dots" id="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div>
 <p class="small center">← Swipe to see more photos →</p>
-<span class="badge static" id="pcount"></span>
+<span class="badge static" id="pcount">Participate</span>
 <h2 style="margin:8px 0 4px">Apple Watch Series 9 (GPS, 45mm)</h2>
 <span class="price" id="pprice" style="font-size:20px"></span>
 <div class="meta" style="justify-content:flex-start"><span class="pill" id="pexp"></span><span class="pill" id="pwin"></span></div>
-<!-- DETAILS: yahan kuch bhi likh sakte hain -->
 <div class="sect"><h3>Description</h3><p style="margin:0;line-height:1.7;font-size:14px">Apple Watch Series 9 aap ki kalai par sehat, fitness aur notifications ka mukammal saathi hai. Bright Always-On Retina display, tez S9 chip aur aik tap se calls, messages aur health tracking.</p></div>
 <div class="sect"><h3>Specifications</h3><table class="specs"><tr><td>Model</td><td>Apple Watch Series 9</td></tr><tr><td>Size</td><td>45mm</td></tr><tr><td>Connectivity</td><td>GPS</td></tr><tr><td>Display</td><td>Always-On Retina LTPO OLED</td></tr><tr><td>Chip</td><td>Apple S9 SiP</td></tr><tr><td>Battery</td><td>Up to 18 hours</td></tr><tr><td>Water Resistance</td><td>50 meters</td></tr><tr><td>Health</td><td>Heart rate, Blood Oxygen, ECG, Sleep tracking</td></tr><tr><td>Condition</td><td>Brand New, Box Packed</td></tr></table></div>
 <div class="sect"><h3>What You Get</h3><ul><li>Apple Watch Series 9</li><li>Sport Band</li><li>Magnetic fast charger cable</li><li>Original box and manual</li></ul></div>
 <div class="sect"><h3>How To Participate</h3><div class="how">1. Buy Now par click karein aur Google se login karein.<br>2. Payment method chunein (EasyPaisa / Bank Transfer / Binance).<br>3. Apni details bharein aur payment bhejein.<br>4. Payment ka screenshot upload karein.<br>5. Verification ke baad entry confirm hogi aur winner website par announce hoga.</div></div>
 <div class="sect"><h3>Good To Know</h3><ul><li>Aik Gmail account se yeh product sirf aik dafa kharida ja sakta hai.</li><li>Draw sirf Pakistan ke liye hai.</li><li>Fake screenshot par entry cancel ho jayegi.</li></ul></div>
-<div id="action"></div></div></main><div class="overlay" id="overlay" style="display:none"></div><footer><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="rules.html">Lucky Draw Rules</a><a href="refund.html">Refund Policy</a></footer><script type="module">
-const POST_FILE = "apple-watch.html";
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-const SUPABASE_URL = "YAHAN_PROJECT_URL";
-const SUPABASE_KEY = "YAHAN_ANON_PUBLIC_KEY";
-const PAYMENT = {
-  EasyPaisa: { Name: "Syed Zaid Javed", "EasyPaisa Number": "03137877363" },
-  "Bank Transfer": { "Account Title": "Syed Zaid Javed", Bank: "YAHAN_BANK_NAME", "Account Number": "YAHAN_ACCOUNT_NO" },
-  Binance: { "Binance Pay ID": "YAHAN_BINANCE_ID" }
+<button class="btn big" id="buy">Buy Now</button><div id="flow"></div></div></main><div class="overlay" id="overlay" style="display:none"></div><footer><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="rules.html">Lucky Draw Rules</a><a href="refund.html">Refund Policy</a></footer><script>
+var POST_FILE="apple-watch.html";
+var SUPABASE_URL="https://jjqgsltolbngsprwhfpe.supabase.co", SUPABASE_KEY="sb_publishable_Es7DzPvHJL_EX3M0AL7wPw_fA8cU6Vk";
+var sb=null, user=null, bought={};
+function keysSet(){return SUPABASE_URL.indexOf("http")===0 && SUPABASE_KEY.indexOf("YAHAN")<0;}
+function doLogin(){
+  if(!sb){alert(keysSet()?"Login load ho raha hai, thori der baad try karein.":"Supabase keys abhi set nahi hain.");return;}
+  sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href}});
+}
+function drawAuth(){
+  var el=document.getElementById("auth");
+  if(user){el.innerHTML='<span>'+user.email+'</span> <button id="lo">Logout</button>';
+    document.getElementById("lo").onclick=function(){sb.auth.signOut().then(function(){location.reload();});};}
+  else{el.innerHTML='<button id="li">Login</button>';document.getElementById("li").onclick=doLogin;}
+}
+
+var p={participants:0,price:"",expireIn:"",winnerIn:"",winner:""}, id=POST_FILE.replace(".html","");
+var PAYMENT={
+  "EasyPaisa":{"Name":"Syed Zaid Javed","EasyPaisa Number":"03137877363"},
+  "Bank Transfer":{"Account Title":"YAHAN_TITLE","Bank":"YAHAN_BANK_NAME","Account Number":"YAHAN_ACCOUNT_NO"},
+  "Binance":{"Binance Pay ID":"YAHAN_BINANCE_ID"}};
+var CITIES=["Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad","Multan","Peshawar","Quetta","Hyderabad","Sialkot","Gujranwala","Bahawalpur","Sargodha","Sukkur","Larkana","Abbottabad","Mardan","Gujrat","Sahiwal","Jhelum","Sheikhupura","Rahim Yar Khan","Mirpur","Muzaffarabad","Gilgit","Other"];
+var data={}, $=function(i){return document.getElementById(i);};
+fetch("post.json?v="+Date.now()).then(function(r){return r.json();}).then(function(d){
+  (Array.isArray(d)?d:[d]).forEach(function(x){if(x.file===POST_FILE)p=x;});
+  fillPost();
+}).catch(function(e){console.error(e);});
+function fillPost(){
+  $("pcount").textContent="Participate • "+p.participants;
+  $("pprice").textContent="Price "+p.price;
+  $("pexp").textContent="Expire in: "+p.expireIn;
+  $("pwin").textContent="Winner Announce in: "+p.winnerIn;
+  if(p.winner){
+    $("content").classList.add("blur");
+    $("overlay").style.display="flex";
+    $("overlay").innerHTML='<div>🏆🎉🎊<h1>Winner</h1><h2>'+p.winner+'</h2><p>Congratulations!</p><a href="index.html">Back to Home</a></div>';
+    $("buy").style.display="none";
+  }
+}
+var sl=$("slider");
+sl.addEventListener("scroll",function(){var n=Math.round(sl.scrollLeft/sl.clientWidth);document.querySelectorAll("#dots i").forEach(function(d,i){d.className=i===n?"on":"";});});
+function showProcessing(){ $("buy").style.display="none"; $("flow").innerHTML='<div class="box">✅ Aap ka payment <b>'+(bought[id]||"pending")+'</b> hai. Processing... verification ke baad hum aap se rabta karenge.</div>'; }
+window.onAuthReady=function(){ if(bought[id]) showProcessing(); };
+$("buy").onclick=function(){
+  if(!keysSet()){alert("Supabase keys abhi set nahi hain.");return;}
+  if(!sb){alert("Login load ho raha hai, thori der baad try karein.");return;}
+  if(!user){doLogin();return;}
+  if(bought[id]){showProcessing();return;}
+  $("buy").style.display="none"; step1();
 };
-const CITIES = ["Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad","Multan","Peshawar","Quetta","Hyderabad","Sialkot","Gujranwala","Bahawalpur","Sargodha","Sukkur","Larkana","Abbottabad","Mardan","Gujrat","Sahiwal","Jhelum","Sheikhupura","Rahim Yar Khan","Mirpur","Muzaffarabad","Gilgit","Other"];
-
-let sb=null; try{ sb=createClient(SUPABASE_URL, SUPABASE_KEY); }catch(e){ console.error("Supabase config error",e); }
-const supabase = sb;
-async function getUser(){ try{ const {data}=await supabase.auth.getUser(); return data.user; }catch(e){ return null; } }
-async function login(){ await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href}}); }
-async function logout(){ await supabase.auth.signOut(); location.reload(); }
-async function myPurchases(user){
-  if(!user||!supabase) return {};
-  const {data}=await supabase.from("purchases").select("post_id,status").eq("user_id",user.id);
-  const m={}; (data||[]).forEach(p=>m[p.post_id]=p.status); return m;
-}
-async function renderNav(){
-  const user=await getUser(); const el=document.getElementById("auth");
-  if(user){ el.innerHTML=`<span>${user.email}</span> <button id="lo">Logout</button>`; document.getElementById("lo").onclick=logout; }
-  else { el.innerHTML=`<button id="li">Login with Google</button>`; document.getElementById("li").onclick=login; }
-  return user;
-}
-
-const user = await renderNav();
-const id = POST_FILE.replace(".html","");
-const posts = await (await fetch("posts.json?v="+Date.now())).json();
-const p = posts.find(x=>x.file===POST_FILE) || {participants:0,winner:"",price:""};
-p.id = id;
-const bought = await myPurchases(user);
-
-document.getElementById("pcount").textContent="Participate • "+p.participants;
-document.getElementById("pprice").textContent="Price "+p.price;
-document.getElementById("pexp").textContent="Expire in: "+p.expireIn;
-document.getElementById("pwin").textContent="Winner Announce in: "+p.winnerIn;
-if(p.winner) document.getElementById("overlay").innerHTML=`<div>🏆🎉🎊<h1>Winner</h1><h2>${p.winner}</h2><p>Congratulations!</p><a href="index.html">Back to Home</a></div>`;
-else document.getElementById("overlay").style.display="none";
-const sl=document.getElementById("slider");
-sl.addEventListener("scroll",()=>{const n=Math.round(sl.scrollLeft/sl.clientWidth);document.querySelectorAll("#dots i").forEach((d,i)=>d.className=i===n?"on":"");});
-if(p.winner) document.getElementById("content").classList.add("blur");
-
-const action = document.getElementById("action");
-if(!p.winner){
-  if(bought[p.id]) action.innerHTML=`<div class="box">✅ Your payment is <b>${bought[p.id]}</b>. Processing — we will contact you after verification.</div>`;
-  else { action.innerHTML=`<button class="btn big" id="buy">Buy Now</button><div id="flow"></div>`;
-    document.getElementById("buy").onclick = async()=>{ if(!user){ await login(); return; } startFlow(); }; }
-}
-
-let data = {};
-function startFlow(){
-  document.getElementById("buy").style.display="none";
-  document.getElementById("flow").innerHTML=`<div class="box"><h3>Select Payment Method</h3>
-   ${Object.keys(PAYMENT).map(m=>`<button class="method" data-m="${m}">${m}</button>`).join("")}</div>`;
-  document.querySelectorAll(".method").forEach(b=>b.onclick=()=>{ data.method=b.dataset.m; step2(); });
+function step1(){
+  $("flow").innerHTML='<div class="box"><h3>Select Payment Method</h3>'+Object.keys(PAYMENT).map(function(m){return '<button class="method" data-m="'+m+'">'+m+'</button>';}).join("")+'</div>';
+  document.querySelectorAll(".method").forEach(function(b){b.onclick=function(){data.method=b.dataset.m;step2();};});
 }
 function step2(){
-  document.getElementById("flow").innerHTML=`<div class="box"><h3>${data.method} - Your Details</h3>
-   <label>Name</label><input id="f_name">
-   <label>Location</label><select id="f_loc"><option>Pakistan</option></select>
-   <p class="small">This is available only in Pakistan.</p>
-   <label>City</label><select id="f_city"><option value="">Select city</option>${CITIES.map(c=>`<option>${c}</option>`).join("")}</select>
-   <label>Home Address</label><textarea id="f_addr"></textarea>
-   <label>Phone Number</label><input id="f_phone" type="tel" placeholder="03XXXXXXXXX">
-   <button class="btn big" id="next" disabled>Next →</button></div>`;
-  const ids=["f_name","f_city","f_addr","f_phone"];
-  const check=()=>{ const ok=ids.every(i=>document.getElementById(i).value.trim()) && /^03\d{9}$/.test(document.getElementById("f_phone").value.trim());
-    document.getElementById("next").disabled=!ok; };
-  ids.forEach(i=>document.getElementById(i).addEventListener("input",check));
-  document.getElementById("next").onclick=()=>{
-    data.name=f_name.value.trim(); data.city=f_city.value; data.address=f_addr.value.trim(); data.phone=f_phone.value.trim(); step3(); };
+  $("flow").innerHTML='<div class="box"><h3>'+data.method+' - Your Details</h3>'+
+  '<label>Name</label><input id="f_name">'+
+  '<label>Location</label><select id="f_loc"><option>Pakistan</option></select><p class="small">This is available only in Pakistan.</p>'+
+  '<label>City</label><select id="f_city"><option value="">Select city</option>'+CITIES.map(function(c){return '<option>'+c+'</option>';}).join("")+'</select>'+
+  '<label>Home Address</label><textarea id="f_addr"></textarea>'+
+  '<label>Phone Number</label><input id="f_phone" type="tel" placeholder="03XXXXXXXXX">'+
+  '<button class="btn big" id="next" disabled>Next →</button></div>';
+  var ids=["f_name","f_city","f_addr","f_phone"];
+  function check(){var ok=ids.every(function(i){return $(i).value.trim();})&&/^03[0-9]{9}$/.test($("f_phone").value.trim());$("next").disabled=!ok;}
+  ids.forEach(function(i){$(i).addEventListener("input",check);$(i).addEventListener("change",check);});
+  $("next").onclick=function(){data.name=$("f_name").value.trim();data.city=$("f_city").value;data.address=$("f_addr").value.trim();data.phone=$("f_phone").value.trim();step3();};
 }
 function step3(){
-  const info=Object.entries(PAYMENT[data.method]).map(([k,v])=>`<p><b>${k}:-</b> ${v}</p>`).join("");
-  document.getElementById("flow").innerHTML=`<div class="box"><h3>Send Payment Here</h3>${info}
-   <p>Amount: <b>${p.price}</b></p><hr>
-   <h4>Screenshot Required</h4><p class="small">Send payment, then upload the screenshot. Process will not complete without it.</p>
-   <input type="file" id="shot" accept="image/*">
-   <button class="btn big" id="done" disabled>Done</button><p id="msg" class="small"></p></div>`;
-  shot.onchange=()=>done.disabled=!shot.files.length;
-  done.onclick=submit;
+  var info=Object.keys(PAYMENT[data.method]).map(function(k){return '<p><b>'+k+':-</b> '+PAYMENT[data.method][k]+'</p>';}).join("");
+  $("flow").innerHTML='<div class="box"><h3>Send Payment Here</h3>'+info+'<p>Amount: <b>'+p.price+'</b></p><hr><h4>Screenshot Required</h4><p class="small">Payment bhejne ke baad screenshot upload karein. Screenshot ke bagair process complete nahi hoga.</p><input type="file" id="shot" accept="image/*"><button class="btn big" id="done" disabled>Done</button><p id="msg" class="small"></p></div>';
+  $("shot").onchange=function(){$("done").disabled=!$("shot").files.length;};
+  $("done").onclick=submit;
 }
 async function submit(){
-  const file=shot.files[0]; const msg=document.getElementById("msg");
-  if(file.size>5*1024*1024){ msg.textContent="Screenshot must be under 5 MB."; return; }
-  done.disabled=true; msg.textContent="Uploading...";
-  const path=`${user.id}/${p.id}-${Date.now()}.${file.name.split(".").pop()}`;
-  const up=await supabase.storage.from("payment-screenshots").upload(path,file);
-  if(up.error){ msg.textContent="Upload failed: "+up.error.message; done.disabled=false; return; }
-  const {error}=await supabase.from("purchases").insert({user_id:user.id,email:user.email,post_id:p.id,payment_method:data.method,
-    account_name:data.name,city:data.city,address:data.address,phone:data.phone,screenshot_path:path});
-  if(error){ msg.textContent = error.code==="23505"?"You already purchased this product.":"Error: "+error.message; return; }
-  document.getElementById("flow").innerHTML=`<div class="box">✅ Submitted! Your payment is pending verification. Processing...</div>`;
+  var file=$("shot").files[0], msg=$("msg");
+  if(file.size>5*1024*1024){msg.textContent="Screenshot 5 MB se chhota hona chahiye.";return;}
+  $("done").disabled=true; msg.textContent="Uploading...";
+  var path=user.id+"/"+id+"-"+Date.now()+"."+file.name.split(".").pop();
+  var up=await sb.storage.from("payment-screenshots").upload(path,file);
+  if(up.error){msg.textContent="Upload failed: "+up.error.message;$("done").disabled=false;return;}
+  var r=await sb.from("purchases").insert({user_id:user.id,email:user.email,post_id:id,payment_method:data.method,account_name:data.name,city:data.city,address:data.address,phone:data.phone,screenshot_path:path});
+  if(r.error){msg.textContent=r.error.code==="23505"?"Aap yeh product pehle hi kharid chuke hain.":"Error: "+r.error.message;return;}
+  bought[id]="pending"; showProcessing();
 }
-
+</script>
+<script type="module">
+async function load(){
+  var urls=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm","https://esm.sh/@supabase/supabase-js@2","https://unpkg.com/@supabase/supabase-js@2/dist/module/index.js"];
+  for(const u of urls){ try{ return await import(u);}catch(e){} }
+  return null;
+}
+try{
+  if(keysSet()){
+    const m=await load();
+    if(m){ sb=m.createClient(SUPABASE_URL,SUPABASE_KEY);
+      const r=await sb.auth.getUser(); user=r.data.user||null;
+      if(user){const p=await sb.from("purchases").select("post_id,status").eq("user_id",user.id);(p.data||[]).forEach(function(x){bought[x.post_id]=x.status;});}
+    }
+  }
+}catch(e){console.error(e);}
+drawAuth(); if(window.onAuthReady) window.onAuthReady();
 </script></body></html>
