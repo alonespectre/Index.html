@@ -413,8 +413,12 @@
 
     // ===== PROCESSING MESSAGE =====
     function showProcessing() {
-      $("buy").style.display = "none";
-      $("flow").innerHTML = '<div class="box">✅ Your payment is <b>' + (bought[id] || "pending") + '</b>. Processing... We will contact you after verification.</div>';
+  $("buy").style.display = "none";
+  var s = bought[id] || "pending", t;
+  if (s === "approved") t = "✅ <b>Purchased.</b> Your entry is confirmed. Good luck!";
+  else if (s === "rejected") t = "❌ <b>Rejected.</b> Your payment could not be verified. Please contact us.";
+  else t = "⏳ <b>Processing...</b> Your payment is being verified. We will confirm your entry soon.";
+  $("flow").innerHTML = '<div class="box">' + t + '</div>';
     }
     window.onAuthReady = function () { if (bought[id]) showProcessing(); };
 
