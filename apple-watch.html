@@ -170,6 +170,21 @@
       background: linear-gradient(90deg, #f59e0b, #ec4899, #7c3aed); -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .wcard p { margin: 0 0 14px; font-size: 15px; }
+    .wc-emojis { font-size: 26px; letter-spacing: 6px; animation: floatY 2.5s ease-in-out infinite; }
+    .wc-line { font-size: 14px; color: #475569; font-weight: 600; margin-top: 10px; opacity: 0; animation: fadeIn .6s ease forwards; }
+    .wc-line.l1 { animation-delay: .3s; }
+    .wc-line.l2 { animation-delay: 1.2s; margin-bottom: 10px; }
+    .reveal { opacity: 0; animation: popIn .7s cubic-bezier(.2,1.4,.4,1) forwards; animation-delay: 2.2s; }
+    .wc-fade { opacity: 0; animation: fadeIn .6s ease forwards; animation-delay: 3s; }
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes goldMove { 0%{background-position:0% 0} 100%{background-position:200% 0} }
+    .tpill.closed { background: linear-gradient(135deg, #475569, #1e293b); }
+    .tpill.closed .ico { animation: spin 4s linear infinite; }
+    .tpill.announced {
+      color: #3b2a00; background: linear-gradient(90deg, #fde047, #f59e0b, #fde047); background-size: 200% 100%;
+      animation: goldMove 3s linear infinite;
+    }
+    .tpill.announced .ico { animation: bounce 1.2s ease-in-out infinite; }
     .wcard a {
       display: inline-block; padding: 10px 22px; border-radius: 22px; color: #fff; font-weight: 700; font-size: 14px;
       background: linear-gradient(135deg, var(--purple), var(--pink));
@@ -349,16 +364,25 @@
       $("pexp").textContent = p.expireIn;
       $("pwin").textContent = p.winnerIn;
       if (p.winner) {
+        document.querySelector(".timer-row").innerHTML =
+          '<div class="tpill closed"><span class="ico">⌛</span> Entries Closed</div>' +
+          '<div class="tpill announced"><span class="ico">🏆</span> Winner Announced 🎊</div>';
+
         $("content").classList.add("blur");
         var ov = $("overlay");
         ov.style.display = "flex";
         ov.innerHTML =
           '<div class="wcard">' +
-            '<div class="crown">👑</div>' +
-            '<div class="wlabel">WINNER</div>' +
-            '<div class="wname">' + p.winner + '</div>' +
-            '<p>Congratulations! 🎉</p>' +
-            '<a href="index.html">Back to Home</a>' +
+            '<div class="wc-emojis">🎉🥳🎁🎊</div>' +
+            '<div class="wc-line l1">⌛ Entries are now closed</div>' +
+            '<div class="wc-line l2">🥁 And the winner is...</div>' +
+            '<div class="reveal">' +
+              '<div class="crown">👑</div>' +
+              '<div class="wname">' + p.winner + '</div>' +
+              '<div class="wlabel">WINNER</div>' +
+            '</div>' +
+            '<p class="wc-fade" style="margin-top:14px">Congratulations! 🎉🥳</p>' +
+            '<a class="wc-fade" href="index.html">Back to Home</a>' +
           '</div>';
         confetti(ov);
         $("buy").style.display = "none";
