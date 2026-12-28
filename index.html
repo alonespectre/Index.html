@@ -48,7 +48,7 @@ table.specs{width:100%;border-collapse:collapse;font-size:14px}table.specs td{pa
 .back{display:inline-block;margin:0 0 10px;color:#16a34a;text-decoration:none;font-weight:600}
 .pricebar{display:flex;justify-content:space-between;align-items:center}
 footer .brand{font-weight:800;color:#16a34a;font-size:18px;margin-bottom:6px}
-.pager{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 14px 20px}.pg{min-width:40px;height:40px;border:1px solid #d1d5db;background:#fff;border-radius:10px;font-size:15px;font-weight:700;color:#374151}.pg.on{background:#16a34a;color:#fff;border-color:#16a34a}</style></head><body><header><a href="index.html">🍀 Lucky Aura</a><div id="auth"></div></header><div class="hero"><h1>Lucky Aura</h1><p>Participate in Lucky Draws &amp; Win Prizes</p></div><div class="grid" id="grid"></div><div class="pager" id="pager"></div><footer><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="rules.html">Lucky Draw Rules</a><a href="refund.html">Refund Policy</a></footer><script type="module">
+.pager{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 14px 20px}.pg{display:flex;align-items:center;justify-content:center;text-decoration:none;min-width:40px;height:40px;border:1px solid #d1d5db;background:#fff;border-radius:10px;font-size:15px;font-weight:700;color:#374151}.pg.on{background:#16a34a;color:#fff;border-color:#16a34a}</style></head><body><header><a href="index.html">🍀 Lucky Aura</a><div id="auth"></div></header><div class="hero"><h1>Lucky Aura</h1><p>Participate in Lucky Draws &amp; Win Prizes</p></div><div class="grid" id="grid"></div><div class="pager" id="pager"></div><footer><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="rules.html">Lucky Draw Rules</a><a href="refund.html">Refund Policy</a></footer><script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const SUPABASE_URL = "YAHAN_PROJECT_URL";
 const SUPABASE_KEY = "YAHAN_ANON_PUBLIC_KEY";
@@ -78,32 +78,52 @@ async function renderNav(){
 
 const user = await renderNav();
 const bought = await myPurchases(user);
-const posts = await (await fetch("posts.json?v="+Date.now())).json();
-const PER_PAGE = 12;
-const totalPages = Math.max(1, Math.ceil(posts.length / PER_PAGE));
-let page = parseInt(new URLSearchParams(location.search).get("page")) || 1;
-if (page < 1) page = 1; if (page > totalPages) page = totalPages;
+let data = [];
+try { data = await (await fetch("post.json?v="+Date.now())).json(); } catch(e) { data = []; }
+const allPosts = Array.isArray(data) ? data : [data];
 
-function cardHTML(p){
-  const id=p.file.replace(".html","");
+function createCard(p){
+  const id=(p.file||"").replace(".html","");
   let label="Buy Now", cls="btn";
   if(p.winner){label="Winner Announced";cls="btn gray";}
   else if(bought[id]){label="Processing";cls="btn gray";}
-  return `<a class="card" href="${p.file}" style="text-decoration:none;color:inherit;display:block">
-    <div class="imgwrap"><span class="badge">Participate • ${p.participants}</span><img src="${p.image}" alt="${p.title}">
+  const a=document.createElement("a");
+  a.className="card"; a.href=p.file||"#";
+  a.style.cssText="text-decoration:none;color:inherit;display:block";
+  a.innerHTML=`<div class="imgwrap"><span class="badge">Participate • ${p.participants}</span><img src="${p.image||""}" alt="${p.title||""}">
     ${p.winner?`<div class="wtag">🏆 Winner ${p.winner}</div>`:""}</div>
-    <h3>${p.title}</h3><p class="price">Price ${p.price}</p>
+    <h3>${p.title||""}</h3><p class="price">Price ${p.price}</p>
     <p class="small">Expire in: ${p.expireIn} • Winner Announce in: ${p.winnerIn}</p>
-    <span class="${cls}">${label}</span></a>`;
+    <span class="${cls}">${label}</span>`;
+  return a;
 }
-function render(){
-  const start=(page-1)*PER_PAGE;
-  document.getElementById("grid").innerHTML = posts.slice(start,start+PER_PAGE).map(cardHTML).join("");
-  let h="";
-  for(let i=1;i<=totalPages;i++) h+=`<button class="pg ${i===page?"on":""}" data-p="${i}">${i}</button>`;
-  document.getElementById("pager").innerHTML = totalPages>1 ? h : `<button class="pg on">1</button>`;
-  document.querySelectorAll(".pg[data-p]").forEach(b=>b.onclick=()=>{
-    page=+b.dataset.p; history.replaceState(null,"","?page="+page); render(); window.scrollTo({top:0,behavior:"smooth"}); });
+function getPage(){
+  const n = parseInt(new URLSearchParams(window.location.search).get("page") || "1", 10);
+  return Number.isFinite(n) && n > 0 ? n : 1;
 }
-render();
+function renderPage(page){
+  const perPage = 12;
+  const totalPages = Math.max(1, Math.ceil(allPosts.length / perPage));
+  const safePage = Math.min(page, totalPages);
+  const start = (safePage - 1) * perPage;
+  const items = allPosts.slice(start, start + perPage);
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  items.forEach(p => grid.appendChild(createCard(p)));
+  const pagination = document.getElementById("pager");
+  pagination.innerHTML = "";
+  if (totalPages > 1) {
+    for (let i = 1; i <= totalPages; i++) {
+      const a = document.createElement("a");
+      a.className = "pg" + (i === safePage ? " on" : "");
+      const url = new URL(window.location.href);
+      if (i === 1) url.searchParams.delete("page");
+      else url.searchParams.set("page", i);
+      a.href = url.pathname + url.search;
+      a.textContent = i;
+      pagination.appendChild(a);
+    }
+  }
+}
+renderPage(getPage());
 </script></body></html>
