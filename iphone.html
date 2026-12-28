@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iPhone - Lucky Aura</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#f5f6f8;color:#1f2937}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff;box-shadow:0 2px 8px #0001;position:sticky;top:0;z-index:10}
+header a{font-weight:800;font-size:22px;color:#16a34a;text-decoration:none}
+#auth{font-size:12px;display:flex;gap:6px;align-items:center}#auth span{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#auth button{padding:7px 12px;border:0;border-radius:20px;background:#16a34a;color:#fff;font-weight:600}
+.hero{background:linear-gradient(135deg,#16a34a,#4ade80);color:#fff;text-align:center;padding:26px 16px}
+.hero h1{margin:0;font-size:26px}.hero p{margin:6px 0 0;opacity:.95}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:14px;max-width:1100px;margin:auto}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border-radius:14px;padding:8px 8px 12px;text-align:center;box-shadow:0 2px 10px #0001;transition:.2s}
+.card:hover{transform:translateY(-3px)}
+.imgwrap{position:relative;overflow:hidden;border-radius:10px;background:#eee}
+.imgwrap img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.badge{position:absolute;top:8px;left:8px;background:#16a34a;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;box-shadow:0 2px 6px #0003}
+.badge.static{position:static;display:inline-block;margin-top:10px}
+.wtag{position:absolute;bottom:0;left:0;right:0;background:#000b;color:#fff;padding:6px;font-size:13px}
+.card h3{margin:10px 0 2px;font-size:16px}.price{color:#e11d48;font-weight:700;margin:4px 0}
+.small{font-size:12px;color:#6b7280;margin:4px 0 8px}.center{text-align:center}
+.btn{display:inline-block;background:#16a34a;color:#fff;border:0;padding:10px 20px;border-radius:25px;text-decoration:none;cursor:pointer;font-size:15px;font-weight:700}
+.btn.gray{background:#9ca3af}.btn.big{display:block;width:100%;margin-top:14px;padding:14px;text-align:center}.btn:disabled{background:#c4c8cf;cursor:not-allowed}
+main{max-width:620px;margin:auto;padding:14px}
+#content{background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 10px #0001}
+.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;scrollbar-width:none}.slider::-webkit-scrollbar{display:none}
+.slider img{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.box{border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin-top:16px;background:#fff;box-shadow:0 6px 20px #0002;animation:up .3s}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+label{display:block;margin-top:12px;font-weight:600;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:10px;font-size:15px;margin-top:4px}
+.method{display:block;width:100%;padding:15px;margin-top:10px;border:2px solid #16a34a;background:#fff;color:#16a34a;font-weight:700;border-radius:12px;font-size:16px}
+.blur{filter:blur(10px);pointer-events:none;user-select:none}
+.overlay{position:fixed;inset:0;background:#fffc;display:flex;align-items:center;justify-content:center;text-align:center;z-index:50;font-size:40px}
+.overlay h1,.overlay h2{margin:6px 0}.overlay p,.overlay a{font-size:16px}.overlay a{color:#16a34a}
+footer{text-align:center;padding:24px 10px;font-size:13px}footer a{margin:0 6px;color:#555}
+
+.hero{padding:34px 16px 40px}.hero h1{font-size:30px}
+.trust{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}.trust span{background:#ffffff30;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600}
+h2.sec{text-align:center;margin:26px 0 4px;font-size:22px}.subsec{text-align:center;color:#6b7280;font-size:13px;margin:0 0 6px}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:1100px;margin:12px auto;padding:0 14px}
+@media(min-width:700px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{background:#fff;border-radius:14px;padding:14px;text-align:center;box-shadow:0 2px 10px #0001}.step b{display:block;font-size:26px}.step p{margin:4px 0 0;font-size:12px;color:#6b7280}
+.meta{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.pill{background:#ecfdf5;color:#15803d;font-size:11px;font-weight:600;padding:4px 8px;border-radius:12px}
+.card h3{min-height:40px;display:flex;align-items:center;justify-content:center}
+.dots{display:flex;justify-content:center;gap:6px;margin:8px 0}.dots i{width:8px;height:8px;border-radius:50%;background:#d1d5db}.dots i.on{background:#16a34a;width:20px;border-radius:6px}
+table.specs{width:100%;border-collapse:collapse;font-size:14px}table.specs td{padding:9px 6px;border-bottom:1px solid #eee}table.specs td:first-child{color:#6b7280;width:38%}
+.sect{margin-top:16px}.sect h3{margin:0 0 8px;font-size:17px}.sect ul{padding-left:18px;margin:0;line-height:1.7}
+.how{background:#f0fdf4;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7}
+.back{display:inline-block;margin:0 0 10px;color:#16a34a;text-decoration:none;font-weight:600}
+.pricebar{display:flex;justify-content:space-between;align-items:center}
+footer .brand{font-weight:800;color:#16a34a;font-size:18px;margin-bottom:6px}
+</style></head><body>
+<header><a href="index.html">🍀 Lucky Aura</a><div id="auth"></div></header><main id="post"></main>
+<footer><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="rules.html">Lucky Draw Rules</a><a href="refund.html">Refund Policy</a></footer>
+<script type="module">
+const POST_ID = "iphone";
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const SUPABASE_URL = "YAHAN_PROJECT_URL";
+const SUPABASE_KEY = "YAHAN_ANON_PUBLIC_KEY";
+const PAYMENT = {
+  EasyPaisa: { Name: "Syed Zaid Javed", "EasyPaisa Number": "03137877363" },
+  "Bank Transfer": { "Account Title": "Syed Zaid Javed", Bank: "YAHAN_BANK_NAME", "Account Number": "YAHAN_ACCOUNT_NO" },
+  Binance: { "Binance Pay ID": "YAHAN_BINANCE_ID" }
+};
+const CITIES = ["Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad","Multan","Peshawar","Quetta","Hyderabad","Sialkot","Gujranwala","Bahawalpur","Sargodha","Sukkur","Larkana","Abbottabad","Mardan","Gujrat","Sahiwal","Jhelum","Sheikhupura","Rahim Yar Khan","Mirpur","Muzaffarabad","Gilgit","Other"];
+
+let sb=null; try{ sb=createClient(SUPABASE_URL, SUPABASE_KEY); }catch(e){ console.error("Supabase config error",e); }
+const supabase = sb;
+async function getUser(){ try{ const {data}=await supabase.auth.getUser(); return data.user; }catch(e){ return null; } }
+async function login(){ await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href}}); }
+async function logout(){ await supabase.auth.signOut(); location.reload(); }
+async function myPurchases(user){
+  if(!user||!supabase) return {};
+  const {data}=await supabase.from("purchases").select("post_id,status").eq("user_id",user.id);
+  const m={}; (data||[]).forEach(p=>m[p.post_id]=p.status); return m;
+}
+async function renderNav(){
+  const user=await getUser(); const el=document.getElementById("auth");
+  if(user){ el.innerHTML=`<span>${user.email}</span> <button id="lo">Logout</button>`; document.getElementById("lo").onclick=logout; }
+  else { el.innerHTML=`<button id="li">Login with Google</button>`; document.getElementById("li").onclick=login; }
+  return user;
+}
+
+const user = await renderNav();
+const id = POST_ID;
+const posts = await (await fetch("posts.json?v="+Date.now())).json();
+const p = posts.find(x=>x.id===id);
+const root = document.getElementById("post");
+if(!p){ root.innerHTML="<p>Post not found.</p>"; throw 0; }
+const bought = await myPurchases(user);
+
+root.innerHTML = `
+<a class="back" href="index.html">← Back to all draws</a>
+<div id="content">
+  <div class="slider" id="slider">${p.images.map(i=>`<img src="${i}" alt="${p.short}">`).join("")}</div>
+  <div class="dots" id="dots">${p.images.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>
+  <p class="small center">← Swipe to see more photos →</p>
+  <span class="badge static">Participate • ${p.participants}</span>
+  <h2 style="margin:8px 0 4px">${p.title}</h2>
+  <div class="pricebar"><span class="price" style="font-size:20px">Price ${p.price}</span></div>
+  <div class="meta" style="justify-content:flex-start"><span class="pill">Expire in: ${p.expireIn}</span><span class="pill">Winner Announce in: ${p.winnerIn}</span></div>
+  <div class="sect"><h3>Description</h3><p style="margin:0;line-height:1.7;font-size:14px">${p.description}</p></div>
+  <div class="sect"><h3>Specifications</h3><table class="specs">${Object.entries(p.specs).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</table></div>
+  <div class="sect"><h3>What You Get</h3><ul>${p.included.map(d=>`<li>${d}</li>`).join("")}</ul></div>
+  <div class="sect"><h3>How To Participate</h3><div class="how">1. Buy Now par click karein aur Google se login karein.<br>2. Payment method chunein (EasyPaisa / Bank Transfer / Binance).<br>3. Apni details bharein aur payment bhejein.<br>4. Payment ka screenshot upload karein.<br>5. Verification ke baad aap ki entry confirm hogi aur winner website par announce hoga.</div></div>
+  <div class="sect"><h3>Good To Know</h3><ul><li>Aik Gmail account se yeh product sirf aik dafa kharida ja sakta hai.</li><li>Draw sirf Pakistan ke liye hai.</li><li>Fake screenshot par entry cancel ho jayegi.</li></ul></div>
+  <div id="action"></div>
+</div>
+${p.winner?`<div class="overlay"><div>🏆🎉🎊<h1>Winner</h1><h2>${p.winner}</h2><p>Congratulations!</p><a href="index.html">Back to Home</a></div></div>`:""}`;
+const sl=document.getElementById("slider");
+sl.addEventListener("scroll",()=>{const n=Math.round(sl.scrollLeft/sl.clientWidth);document.querySelectorAll("#dots i").forEach((d,i)=>d.className=i===n?"on":"");});
+if(p.winner) document.getElementById("content").classList.add("blur");
+
+const action = document.getElementById("action");
+if(!p.winner){
+  if(bought[p.id]) action.innerHTML=`<div class="box">✅ Your payment is <b>${bought[p.id]}</b>. Processing — we will contact you after verification.</div>`;
+  else { action.innerHTML=`<button class="btn big" id="buy">Buy Now</button><div id="flow"></div>`;
+    document.getElementById("buy").onclick = async()=>{ if(!user){ await login(); return; } startFlow(); }; }
+}
+
+let data = {};
+function startFlow(){
+  document.getElementById("buy").style.display="none";
+  document.getElementById("flow").innerHTML=`<div class="box"><h3>Select Payment Method</h3>
+   ${Object.keys(PAYMENT).map(m=>`<button class="method" data-m="${m}">${m}</button>`).join("")}</div>`;
+  document.querySelectorAll(".method").forEach(b=>b.onclick=()=>{ data.method=b.dataset.m; step2(); });
+}
+function step2(){
+  document.getElementById("flow").innerHTML=`<div class="box"><h3>${data.method} - Your Details</h3>
+   <label>Name</label><input id="f_name">
+   <label>Location</label><select id="f_loc"><option>Pakistan</option></select>
+   <p class="small">This is available only in Pakistan.</p>
+   <label>City</label><select id="f_city"><option value="">Select city</option>${CITIES.map(c=>`<option>${c}</option>`).join("")}</select>
+   <label>Home Address</label><textarea id="f_addr"></textarea>
+   <label>Phone Number</label><input id="f_phone" type="tel" placeholder="03XXXXXXXXX">
+   <button class="btn big" id="next" disabled>Next →</button></div>`;
+  const ids=["f_name","f_city","f_addr","f_phone"];
+  const check=()=>{ const ok=ids.every(i=>document.getElementById(i).value.trim()) && /^03\d{9}$/.test(document.getElementById("f_phone").value.trim());
+    document.getElementById("next").disabled=!ok; };
+  ids.forEach(i=>document.getElementById(i).addEventListener("input",check));
+  document.getElementById("next").onclick=()=>{
+    data.name=f_name.value.trim(); data.city=f_city.value; data.address=f_addr.value.trim(); data.phone=f_phone.value.trim(); step3(); };
+}
+function step3(){
+  const info=Object.entries(PAYMENT[data.method]).map(([k,v])=>`<p><b>${k}:-</b> ${v}</p>`).join("");
+  document.getElementById("flow").innerHTML=`<div class="box"><h3>Send Payment Here</h3>${info}
+   <p>Amount: <b>${p.price}</b></p><hr>
+   <h4>Screenshot Required</h4><p class="small">Send payment, then upload the screenshot. Process will not complete without it.</p>
+   <input type="file" id="shot" accept="image/*">
+   <button class="btn big" id="done" disabled>Done</button><p id="msg" class="small"></p></div>`;
+  shot.onchange=()=>done.disabled=!shot.files.length;
+  done.onclick=submit;
+}
+async function submit(){
+  const file=shot.files[0]; const msg=document.getElementById("msg");
+  if(file.size>5*1024*1024){ msg.textContent="Screenshot must be under 5 MB."; return; }
+  done.disabled=true; msg.textContent="Uploading...";
+  const path=`${user.id}/${p.id}-${Date.now()}.${file.name.split(".").pop()}`;
+  const up=await supabase.storage.from("payment-screenshots").upload(path,file);
+  if(up.error){ msg.textContent="Upload failed: "+up.error.message; done.disabled=false; return; }
+  const {error}=await supabase.from("purchases").insert({user_id:user.id,email:user.email,post_id:p.id,payment_method:data.method,
+    account_name:data.name,city:data.city,address:data.address,phone:data.phone,screenshot_path:path});
+  if(error){ msg.textContent = error.code==="23505"?"You already purchased this product.":"Error: "+error.message; return; }
+  document.getElementById("flow").innerHTML=`<div class="box">✅ Submitted! Your payment is pending verification. Processing...</div>`;
+}
+
+</script></body></html>

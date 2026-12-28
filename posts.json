@@ -1,0 +1,69 @@
+[
+  {
+    "id": "apple-watch",
+    "title": "Apple Watch Series 9 (GPS, 45mm)",
+    "short": "Apple Watch",
+    "link": "apple-watch.html",
+    "price": "1 Rupees",
+    "participants": 223,
+    "expireIn": "7 days",
+    "winnerIn": "7 days",
+    "winner": "",
+    "images": [
+      "https://placehold.co/900x900/16a34a/ffffff/png?text=Apple+Watch+1",
+      "https://placehold.co/900x900/16a34a/ffffff/png?text=Apple+Watch+2",
+      "https://placehold.co/900x900/16a34a/ffffff/png?text=Apple+Watch+3",
+      "https://placehold.co/900x900/16a34a/ffffff/png?text=Apple+Watch+4"
+    ],
+    "description": "Apple Watch Series 9 aap ki kalai par sehat, fitness aur notifications ka mukammal saathi hai. Bright Always-On Retina display, tez S9 chip aur sirf aik tap se calls, messages aur health tracking.",
+    "specs": {
+      "Model": "Apple Watch Series 9",
+      "Size": "45mm",
+      "Connectivity": "GPS",
+      "Display": "Always-On Retina LTPO OLED",
+      "Chip": "Apple S9 SiP",
+      "Battery": "Up to 18 hours",
+      "Water Resistance": "50 meters",
+      "Health": "Heart rate, Blood Oxygen, ECG, Sleep tracking",
+      "Condition": "Brand New, Box Packed"
+    },
+    "included": [
+      "Apple Watch Series 9",
+      "Sport Band",
+      "Magnetic fast charger cable",
+      "Original box and manual"
+    ]
+  },
+  {
+    "id": "iphone",
+    "title": "iPhone 15 Pro (256GB)",
+    "short": "iPhone",
+    "link": "iphone.html",
+    "price": "1 Rupees",
+    "participants": 87,
+    "expireIn": "7 days",
+    "winnerIn": "7 days",
+    "winner": "",
+    "images": [
+      "https://placehold.co/900x900/111827/ffffff/png?text=iPhone+1",
+      "https://placehold.co/900x900/111827/ffffff/png?text=iPhone+2",
+      "https://placehold.co/900x900/111827/ffffff/png?text=iPhone+3",
+      "https://placehold.co/900x900/111827/ffffff/png?text=iPhone+4"
+    ],
+    "description": "iPhone 15 Pro titanium design, A17 Pro chip aur pro-level camera system ke saath aata hai. Tez performance, shandar display aur lambi battery life.",
+    "specs": {
+      "Model": "iPhone 15 Pro",
+      "Storage": "256GB",
+      "Display": "6.1-inch Super Retina XDR",
+      "Chip": "A17 Pro",
+      "Camera": "48MP Main + Ultra Wide + Telephoto",
+      "Connector": "USB-C",
+      "Condition": "Brand New, Box Packed"
+    },
+    "included": [
+      "iPhone 15 Pro",
+      "USB-C cable",
+      "Original box and documents"
+    ]
+  }
+]
