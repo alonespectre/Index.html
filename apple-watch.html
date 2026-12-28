@@ -1,167 +1,465 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apple Watch Series 9 (GPS, 45mm) - Lucky Aura</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#f5f6f8;color:#1f2937}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff;box-shadow:0 2px 8px #0001;position:sticky;top:0;z-index:10}
-header a{font-weight:800;font-size:22px;color:#16a34a;text-decoration:none}
-#auth{font-size:12px;display:flex;gap:6px;align-items:center}#auth span{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#auth button{padding:7px 12px;border:0;border-radius:20px;background:#16a34a;color:#fff;font-weight:600}
-.hero{background:linear-gradient(135deg,#16a34a,#4ade80);color:#fff;text-align:center;padding:26px 16px}
-.hero h1{margin:0;font-size:26px}.hero p{margin:6px 0 0;opacity:.95}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:14px;max-width:1100px;margin:auto}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
-.card{background:#fff;border-radius:14px;padding:8px 8px 12px;text-align:center;box-shadow:0 2px 10px #0001;transition:.2s}
-.card:hover{transform:translateY(-3px)}
-.imgwrap{position:relative;overflow:hidden;border-radius:10px;background:#eee}
-.imgwrap img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
-.badge{position:absolute;top:8px;left:8px;background:#16a34a;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;box-shadow:0 2px 6px #0003}
-.badge.static{position:static;display:inline-block;margin-top:10px}
-.wtag{position:absolute;bottom:0;left:0;right:0;background:#000b;color:#fff;padding:6px;font-size:13px}
-.card h3{margin:10px 0 2px;font-size:16px}.price{color:#e11d48;font-weight:700;margin:4px 0}
-.small{font-size:12px;color:#6b7280;margin:4px 0 8px}.center{text-align:center}
-.btn{display:inline-block;background:#16a34a;color:#fff;border:0;padding:10px 20px;border-radius:25px;text-decoration:none;cursor:pointer;font-size:15px;font-weight:700}
-.btn.gray{background:#9ca3af}.btn.big{display:block;width:100%;margin-top:14px;padding:14px;text-align:center}.btn:disabled{background:#c4c8cf;cursor:not-allowed}
-main{max-width:620px;margin:auto;padding:14px}
-#content{background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 10px #0001}
-.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;scrollbar-width:none}.slider::-webkit-scrollbar{display:none}
-.slider img{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1;object-fit:cover;border-radius:12px}
-.box{border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin-top:16px;background:#fff;box-shadow:0 6px 20px #0002;animation:up .3s}
-@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
-label{display:block;margin-top:12px;font-weight:600;font-size:14px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:10px;font-size:15px;margin-top:4px}
-.method{display:block;width:100%;padding:15px;margin-top:10px;border:2px solid #16a34a;background:#fff;color:#16a34a;font-weight:700;border-radius:12px;font-size:16px}
-.blur{filter:blur(10px);pointer-events:none;user-select:none}
-.overlay{position:fixed;inset:0;background:#fffc;display:flex;align-items:center;justify-content:center;text-align:center;z-index:50;font-size:40px}
-.overlay h1,.overlay h2{margin:6px 0}.overlay p,.overlay a{font-size:16px}.overlay a{color:#16a34a}
-footer{text-align:center;padding:24px 10px;font-size:13px}footer a{margin:0 6px;color:#555}
-
-.hero{padding:24px 16px}.hero h1{font-size:24px}
-.trust{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}.trust span{background:#ffffff30;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600}
-h2.sec{text-align:center;margin:26px 0 4px;font-size:22px}.subsec{text-align:center;color:#6b7280;font-size:13px;margin:0 0 6px}
-.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:1100px;margin:12px auto;padding:0 14px}
-@media(min-width:700px){.steps{grid-template-columns:repeat(4,1fr)}}
-.step{background:#fff;border-radius:14px;padding:14px;text-align:center;box-shadow:0 2px 10px #0001}.step b{display:block;font-size:26px}.step p{margin:4px 0 0;font-size:12px;color:#6b7280}
-.meta{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.pill{background:#ecfdf5;color:#15803d;font-size:11px;font-weight:600;padding:4px 8px;border-radius:12px}
-.card h3{min-height:40px;display:flex;align-items:center;justify-content:center}
-.dots{display:flex;justify-content:center;gap:6px;margin:8px 0}.dots i{width:8px;height:8px;border-radius:50%;background:#d1d5db}.dots i.on{background:#16a34a;width:20px;border-radius:6px}
-table.specs{width:100%;border-collapse:collapse;font-size:14px}table.specs td{padding:9px 6px;border-bottom:1px solid #eee}table.specs td:first-child{color:#6b7280;width:38%}
-.sect{margin-top:16px}.sect h3{margin:0 0 8px;font-size:17px}.sect ul{padding-left:18px;margin:0;line-height:1.7}
-.how{background:#f0fdf4;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7}
-.back{display:inline-block;margin:0 0 10px;color:#16a34a;text-decoration:none;font-weight:600}
-.pricebar{display:flex;justify-content:space-between;align-items:center}
-footer .brand{font-weight:800;color:#16a34a;font-size:18px;margin-bottom:6px}
-.slider{width:100%;max-width:320px;margin:0 auto}.slider img{aspect-ratio:1/1;width:100%;height:auto;object-fit:cover}@media(min-width:768px){.slider{max-width:420px}}.dots{max-width:420px;margin:8px auto}</style></head><body><header><a href="index.html">🍀 Lucky Aura</a><div id="auth"><button id="li" onclick="doLogin()">Login</button></div></header><main><a class="back" href="index.html">← Back</a>
-<div id="content">
-<!-- PHOTOS: apni Postimages ki links yahan lagayein -->
-<div class="slider" id="slider"><img src="https://placehold.co/900x900/16a34a/ffffff/png?text=Apple+Watch+1" alt="Apple Watch Series 9 (GPS, 45mm)"><img src="https://placehold.co/900x900/16a34a/ffffff/png?text=Apple+Watch+2" alt="Apple Watch Series 9 (GPS, 45mm)"><img src="https://placehold.co/900x900/16a34a/ffffff/png?text=Apple+Watch+3" alt="Apple Watch Series 9 (GPS, 45mm)"><img src="https://placehold.co/900x900/16a34a/ffffff/png?text=Apple+Watch+4" alt="Apple Watch Series 9 (GPS, 45mm)"></div>
-<div class="dots" id="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div>
-<p class="small center">← Swipe to see more photos →</p>
-<span class="badge static" id="pcount">Participate</span>
-<h2 style="margin:8px 0 4px">Apple Watch Series 9 (GPS, 45mm)</h2>
-<span class="price" id="pprice" style="font-size:20px"></span>
-<div class="meta" style="justify-content:flex-start"><span class="pill" id="pexp"></span><span class="pill" id="pwin"></span></div>
-<div class="sect"><h3>Description</h3><p style="margin:0;line-height:1.7;font-size:14px">Apple Watch Series 9 aap ki kalai par sehat, fitness aur notifications ka mukammal saathi hai. Bright Always-On Retina display, tez S9 chip aur aik tap se calls, messages aur health tracking.</p></div>
-<div class="sect"><h3>Specifications</h3><table class="specs"><tr><td>Model</td><td>Apple Watch Series 9</td></tr><tr><td>Size</td><td>45mm</td></tr><tr><td>Connectivity</td><td>GPS</td></tr><tr><td>Display</td><td>Always-On Retina LTPO OLED</td></tr><tr><td>Chip</td><td>Apple S9 SiP</td></tr><tr><td>Battery</td><td>Up to 18 hours</td></tr><tr><td>Water Resistance</td><td>50 meters</td></tr><tr><td>Health</td><td>Heart rate, Blood Oxygen, ECG, Sleep tracking</td></tr><tr><td>Condition</td><td>Brand New, Box Packed</td></tr></table></div>
-<div class="sect"><h3>What You Get</h3><ul><li>Apple Watch Series 9</li><li>Sport Band</li><li>Magnetic fast charger cable</li><li>Original box and manual</li></ul></div>
-<div class="sect"><h3>How To Participate</h3><div class="how">1. Buy Now par click karein aur Google se login karein.<br>2. Payment method chunein (EasyPaisa / Bank Transfer / Binance).<br>3. Apni details bharein aur payment bhejein.<br>4. Payment ka screenshot upload karein.<br>5. Verification ke baad entry confirm hogi aur winner website par announce hoga.</div></div>
-<div class="sect"><h3>Good To Know</h3><ul><li>Aik Gmail account se yeh product sirf aik dafa kharida ja sakta hai.</li><li>Draw sirf Pakistan ke liye hai.</li><li>Fake screenshot par entry cancel ho jayegi.</li></ul></div>
-<button class="btn big" id="buy">Buy Now</button><div id="flow"></div></div></main><div class="overlay" id="overlay" style="display:none"></div><footer><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="rules.html">Lucky Draw Rules</a><a href="refund.html">Refund Policy</a></footer><script>
-var POST_FILE="apple-watch.html";
-var SUPABASE_URL="https://jjqgsltolbngsprwhfpe.supabase.co", SUPABASE_KEY="sb_publishable_Es7DzPvHJL_EX3M0AL7wPw_fA8cU6Vk";
-var sb=null, user=null, bought={};
-function keysSet(){return SUPABASE_URL.indexOf("http")===0 && SUPABASE_KEY.indexOf("YAHAN")<0;}
-function doLogin(){
-  if(!sb){alert(keysSet()?"Login load ho raha hai, thori der baad try karein.":"Supabase keys abhi set nahi hain.");return;}
-  sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href}});
-}
-function drawAuth(){
-  var el=document.getElementById("auth");
-  if(user){el.innerHTML='<span>'+user.email+'</span> <button id="lo">Logout</button>';
-    document.getElementById("lo").onclick=function(){sb.auth.signOut().then(function(){location.reload();});};}
-  else{el.innerHTML='<button id="li">Login</button>';document.getElementById("li").onclick=doLogin;}
-}
-
-var p={participants:0,price:"",expireIn:"",winnerIn:"",winner:""}, id=POST_FILE.replace(".html","");
-var PAYMENT={
-  "EasyPaisa":{"Name":"Syed Zaid Javed","EasyPaisa Number":"03137877363"},
-  "Bank Transfer":{"Account Title":"YAHAN_TITLE","Bank":"YAHAN_BANK_NAME","Account Number":"YAHAN_ACCOUNT_NO"},
-  "Binance":{"Binance Pay ID":"YAHAN_BINANCE_ID"}};
-var CITIES=["Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad","Multan","Peshawar","Quetta","Hyderabad","Sialkot","Gujranwala","Bahawalpur","Sargodha","Sukkur","Larkana","Abbottabad","Mardan","Gujrat","Sahiwal","Jhelum","Sheikhupura","Rahim Yar Khan","Mirpur","Muzaffarabad","Gilgit","Other"];
-var data={}, $=function(i){return document.getElementById(i);};
-fetch("post.json?v="+Date.now()).then(function(r){return r.json();}).then(function(d){
-  (Array.isArray(d)?d:[d]).forEach(function(x){if(x.file===POST_FILE)p=x;});
-  fillPost();
-}).catch(function(e){console.error(e);});
-function fillPost(){
-  $("pcount").textContent="Participate • "+p.participants;
-  $("pprice").textContent="Price "+p.price;
-  $("pexp").textContent="Expire in: "+p.expireIn;
-  $("pwin").textContent="Winner Announce in: "+p.winnerIn;
-  if(p.winner){
-    $("content").classList.add("blur");
-    $("overlay").style.display="flex";
-    $("overlay").innerHTML='<div>🏆🎉🎊<h1>Winner</h1><h2>'+p.winner+'</h2><p>Congratulations!</p><a href="index.html">Back to Home</a></div>';
-    $("buy").style.display="none";
-  }
-}
-var sl=$("slider");
-sl.addEventListener("scroll",function(){var n=Math.round(sl.scrollLeft/sl.clientWidth);document.querySelectorAll("#dots i").forEach(function(d,i){d.className=i===n?"on":"";});});
-function showProcessing(){ $("buy").style.display="none"; $("flow").innerHTML='<div class="box">✅ Aap ka payment <b>'+(bought[id]||"pending")+'</b> hai. Processing... verification ke baad hum aap se rabta karenge.</div>'; }
-window.onAuthReady=function(){ if(bought[id]) showProcessing(); };
-$("buy").onclick=function(){
-  if(!keysSet()){alert("Supabase keys abhi set nahi hain.");return;}
-  if(!sb){alert("Login load ho raha hai, thori der baad try karein.");return;}
-  if(!user){doLogin();return;}
-  if(bought[id]){showProcessing();return;}
-  $("buy").style.display="none"; step1();
-};
-function step1(){
-  $("flow").innerHTML='<div class="box"><h3>Select Payment Method</h3>'+Object.keys(PAYMENT).map(function(m){return '<button class="method" data-m="'+m+'">'+m+'</button>';}).join("")+'</div>';
-  document.querySelectorAll(".method").forEach(function(b){b.onclick=function(){data.method=b.dataset.m;step2();};});
-}
-function step2(){
-  $("flow").innerHTML='<div class="box"><h3>'+data.method+' - Your Details</h3>'+
-  '<label>Name</label><input id="f_name">'+
-  '<label>Location</label><select id="f_loc"><option>Pakistan</option></select><p class="small">This is available only in Pakistan.</p>'+
-  '<label>City</label><select id="f_city"><option value="">Select city</option>'+CITIES.map(function(c){return '<option>'+c+'</option>';}).join("")+'</select>'+
-  '<label>Home Address</label><textarea id="f_addr"></textarea>'+
-  '<label>Phone Number</label><input id="f_phone" type="tel" placeholder="03XXXXXXXXX">'+
-  '<button class="btn big" id="next" disabled>Next →</button></div>';
-  var ids=["f_name","f_city","f_addr","f_phone"];
-  function check(){var ok=ids.every(function(i){return $(i).value.trim();})&&/^03[0-9]{9}$/.test($("f_phone").value.trim());$("next").disabled=!ok;}
-  ids.forEach(function(i){$(i).addEventListener("input",check);$(i).addEventListener("change",check);});
-  $("next").onclick=function(){data.name=$("f_name").value.trim();data.city=$("f_city").value;data.address=$("f_addr").value.trim();data.phone=$("f_phone").value.trim();step3();};
-}
-function step3(){
-  var info=Object.keys(PAYMENT[data.method]).map(function(k){return '<p><b>'+k+':-</b> '+PAYMENT[data.method][k]+'</p>';}).join("");
-  $("flow").innerHTML='<div class="box"><h3>Send Payment Here</h3>'+info+'<p>Amount: <b>'+p.price+'</b></p><hr><h4>Screenshot Required</h4><p class="small">Payment bhejne ke baad screenshot upload karein. Screenshot ke bagair process complete nahi hoga.</p><input type="file" id="shot" accept="image/*"><button class="btn big" id="done" disabled>Done</button><p id="msg" class="small"></p></div>';
-  $("shot").onchange=function(){$("done").disabled=!$("shot").files.length;};
-  $("done").onclick=submit;
-}
-async function submit(){
-  var file=$("shot").files[0], msg=$("msg");
-  if(file.size>5*1024*1024){msg.textContent="Screenshot 5 MB se chhota hona chahiye.";return;}
-  $("done").disabled=true; msg.textContent="Uploading...";
-  var path=user.id+"/"+id+"-"+Date.now()+"."+file.name.split(".").pop();
-  var up=await sb.storage.from("payment-screenshots").upload(path,file);
-  if(up.error){msg.textContent="Upload failed: "+up.error.message;$("done").disabled=false;return;}
-  var r=await sb.from("purchases").insert({user_id:user.id,email:user.email,post_id:id,payment_method:data.method,account_name:data.name,city:data.city,address:data.address,phone:data.phone,screenshot_path:path});
-  if(r.error){msg.textContent=r.error.code==="23505"?"Aap yeh product pehle hi kharid chuke hain.":"Error: "+r.error.message;return;}
-  bought[id]="pending"; showProcessing();
-}
-</script>
-<script type="module">
-async function load(){
-  var urls=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm","https://esm.sh/@supabase/supabase-js@2","https://unpkg.com/@supabase/supabase-js@2/dist/module/index.js"];
-  for(const u of urls){ try{ return await import(u);}catch(e){} }
-  return null;
-}
-try{
-  if(keysSet()){
-    const m=await load();
-    if(m){ sb=m.createClient(SUPABASE_URL,SUPABASE_KEY);
-      const r=await sb.auth.getUser(); user=r.data.user||null;
-      if(user){const p=await sb.from("purchases").select("post_id,status").eq("user_id",user.id);(p.data||[]).forEach(function(x){bought[x.post_id]=x.status;});}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apple Watch - Lucky Aura</title>
+  <style>
+    :root {
+      --green: #16a34a;
+      --green-light: #22c55e;
+      --purple: #7c3aed;
+      --pink: #ec4899;
+      --orange: #f59e0b;
+      --red: #ef4444;
+      --blue: #2563eb;
+      --bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
     }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== HEADER ===== */
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 16px; background: #fff;
+      box-shadow: 0 2px 12px rgba(0,0,0,.08);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 22px; color: var(--green); }
+    .logo { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; }
+    #auth { font-size: 12px; display: flex; gap: 6px; align-items: center; }
+    #auth span { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #auth button {
+      padding: 8px 14px; border: 0; border-radius: 20px; color: #fff; font-weight: 700;
+      background: linear-gradient(135deg, var(--purple), var(--pink)); cursor: pointer;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      text-align: center; color: #fff; padding: 30px 16px;
+      background: linear-gradient(120deg, #7c3aed, #ec4899, #f59e0b, #16a34a);
+      background-size: 300% 300%;
+      animation: gradientMove 8s ease infinite;
+    }
+    .hero h1 { margin: 0; font-size: 28px; animation: floatY 3s ease-in-out infinite; }
+    .hero p { margin: 8px 0 0; opacity: .95; }
+    @keyframes gradientMove { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+    @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+
+    /* ===== ANIMATED PILLS (Expire / Winner) ===== */
+    .timer-row { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 10px; }
+    .tpill {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 10px; color: #fff;
+    }
+    .tpill .ico { display: inline-block; }
+    .tpill.expire {
+      background: linear-gradient(135deg, #ef4444, #f97316);
+      animation: pulseRed 1.6s ease-in-out infinite;
+    }
+    .tpill.expire .ico { animation: spin 3s linear infinite; }
+    .tpill.winner {
+      background: linear-gradient(90deg, #2563eb, #7c3aed, #2563eb);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+    .tpill.winner .ico { animation: bounce 1.2s ease-in-out infinite; }
+    @keyframes pulseRed { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.5)} 50%{box-shadow:0 0 0 7px rgba(239,68,68,0)} }
+    @keyframes shimmer { 0%{background-position:0% 0} 100%{background-position:200% 0} }
+    @keyframes spin { 100%{transform:rotate(360deg)} }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: block; width: 100%; border: 0; padding: 12px 20px; border-radius: 25px; text-align: center;
+      color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, var(--green), var(--green-light));
+      box-shadow: 0 6px 16px rgba(22,163,74,.35);
+    }
+    .btn::after {
+      content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%;
+      background: rgba(255,255,255,.4); transform: skewX(-20deg); animation: shine 2.8s infinite;
+    }
+    @keyframes shine { 0%{left:-80%} 60%,100%{left:140%} }
+    .btn.gray { background: #94a3b8; box-shadow: none; }
+    .btn.gray::after { display: none; }
+    .btn:disabled { background: #cbd5e1; box-shadow: none; cursor: not-allowed; }
+    .btn:disabled::after { display: none; }
+
+    /* ===== FOOTER ===== */
+    footer { text-align: center; padding: 24px 10px; font-size: 13px; }
+    footer a { margin: 0 6px; color: #475569; }
+    footer a:hover { color: var(--purple); }
+
+    /* ===== POST PAGE ===== */
+    main { max-width: 620px; margin: auto; padding: 14px; }
+    .back { display: inline-block; margin-bottom: 10px; color: var(--purple); font-weight: 700; }
+    #content { background: #fff; border-radius: 18px; padding: 16px; box-shadow: 0 4px 16px rgba(0,0,0,.08); animation: fadeUp .6s ease both; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(25px)} to{opacity:1;transform:none} }
+
+    /* Photo slider (1:1 size) */
+    .slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; width: 100%; max-width: 320px; margin: 0 auto; scrollbar-width: none; }
+    .slider::-webkit-scrollbar { display: none; }
+    .slider img { flex: 0 0 100%; width: 100%; aspect-ratio: 1/1; object-fit: cover; scroll-snap-align: center; border-radius: 14px; }
+    @media (min-width: 768px) { .slider { max-width: 420px; } }
+    .dots { display: flex; justify-content: center; gap: 6px; margin: 10px auto; }
+    .dots i { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; transition: .3s; }
+    .dots i.on { width: 22px; border-radius: 6px; background: var(--purple); }
+    .hint { text-align: center; font-size: 12px; color: var(--muted); margin: 0; }
+
+    .badge {
+      display: inline-block; margin-top: 10px; color: #fff; font-size: 12px; font-weight: 700;
+      padding: 5px 12px; border-radius: 20px; background: linear-gradient(135deg, #16a34a, #22c55e);
+      animation: pulseGreen 2s infinite;
+    }
+    @keyframes pulseGreen { 0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.6)} 50%{box-shadow:0 0 0 7px rgba(34,197,94,0)} }
+    h2.title { margin: 8px 0 4px; }
+    .price { color: #e11d48; font-weight: 800; font-size: 22px; }
+
+    /* Detail sections */
+    .sect { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: #f8fafc; border-left: 4px solid var(--purple); }
+    .sect:nth-of-type(2n) { border-left-color: var(--orange); }
+    .sect:nth-of-type(3n) { border-left-color: var(--blue); }
+    .sect h3 { margin: 0 0 8px; font-size: 17px; }
+    .sect p, .sect ul { margin: 0; line-height: 1.7; font-size: 14px; }
+    .sect ul { padding-left: 18px; }
+    table.specs { width: 100%; border-collapse: collapse; font-size: 14px; }
+    table.specs td { padding: 9px 6px; border-bottom: 1px solid #e2e8f0; }
+    table.specs td:first-child { color: var(--muted); width: 38%; }
+
+    /* Payment boxes */
+    .box { border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; margin-top: 16px; background: #fff; box-shadow: 0 10px 30px rgba(124,58,237,.18); animation: slideUp .35s ease; }
+    @keyframes slideUp { from{transform:translateY(40px);opacity:0} to{transform:none;opacity:1} }
+    label { display: block; margin-top: 12px; font-weight: 700; font-size: 14px; }
+    input, select, textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; margin-top: 4px; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--purple); border-color: transparent; }
+    .small { font-size: 12px; color: var(--muted); }
+    .method {
+      display: block; width: 100%; padding: 15px; margin-top: 10px; background: #fff; font-size: 16px; font-weight: 700;
+      border: 2px solid var(--purple); color: var(--purple); border-radius: 12px; cursor: pointer; transition: .2s;
+    }
+    .method:hover { background: var(--purple); color: #fff; transform: scale(1.02); }
+    #buy { margin-top: 18px; }
+
+    /* Winner overlay */
+    .blur { filter: blur(10px); pointer-events: none; user-select: none; }
+    .overlay { position: fixed; inset: 0; background: rgba(255,255,255,.8); display: flex; align-items: center; justify-content: center; text-align: center; z-index: 50; font-size: 40px; }
+    .overlay a { font-size: 16px; color: var(--purple); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- LOGO: apni logo image ka link src="" mein lagayein. Link na ho to sirf naam dikhega -->
+    <a class="brand" href="index.html">
+      <img class="logo" src="LOGO_LINK_YAHAN" alt="" onerror="this.remove()">
+      <span>Lucky Aura</span>
+    </a>
+    <div id="auth"><button id="li" onclick="doLogin()">Login</button></div>
+  </header>
+
+  <main>
+    <a class="back" href="index.html">← Back</a>
+
+    <div id="content">
+
+      <!-- ===== PHOTOS: neeche apni Postimages ki links lagayein (3-4 photos) ===== -->
+      <div class="slider" id="slider">
+        <img src="https://placehold.co/900x900/7c3aed/ffffff/png?text=Apple+Watch+1" alt="Apple Watch">
+        <img src="https://placehold.co/900x900/ec4899/ffffff/png?text=Apple+Watch+2" alt="Apple Watch">
+        <img src="https://placehold.co/900x900/f59e0b/ffffff/png?text=Apple+Watch+3" alt="Apple Watch">
+        <img src="https://placehold.co/900x900/16a34a/ffffff/png?text=Apple+Watch+4" alt="Apple Watch">
+      </div>
+      <!-- Photos ke hisab se dots: har photo ke liye aik <i></i> -->
+      <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+      <p class="hint">← Swipe to see more photos →</p>
+
+      <!-- ===== TITLE / PRICE ===== -->
+      <span class="badge" id="pcount">Participate</span>
+      <h2 class="title">Apple Watch Series 9 (GPS, 45mm)</h2>
+      <div class="price" id="pprice"></div>
+
+      <div class="timer-row">
+        <div class="tpill expire"><span class="ico">⏳</span> Expires in: <span id="pexp"></span></div>
+        <div class="tpill winner"><span class="ico">🏆</span> Winner Announce in: <span id="pwin"></span></div>
+      </div>
+
+      <!-- ===== DETAILS: yahan jo chahein edit karein ===== -->
+      <div class="sect">
+        <h3>Description</h3>
+        <p>The Apple Watch Series 9 is the perfect companion for your health, fitness and daily life. It features a bright Always-On Retina display, the fast S9 chip, and lets you take calls, read messages and track your health right from your wrist.</p>
+      </div>
+
+      <div class="sect">
+        <h3>Specifications</h3>
+        <table class="specs">
+          <tr><td>Model</td><td>Apple Watch Series 9</td></tr>
+          <tr><td>Size</td><td>45mm</td></tr>
+          <tr><td>Connectivity</td><td>GPS</td></tr>
+          <tr><td>Display</td><td>Always-On Retina LTPO OLED</td></tr>
+          <tr><td>Chip</td><td>Apple S9 SiP</td></tr>
+          <tr><td>Battery</td><td>Up to 18 hours</td></tr>
+          <tr><td>Water Resistance</td><td>50 meters</td></tr>
+          <tr><td>Health</td><td>Heart rate, Blood Oxygen, ECG, Sleep tracking</td></tr>
+          <tr><td>Condition</td><td>Brand New, Box Packed</td></tr>
+        </table>
+      </div>
+
+      <div class="sect">
+        <h3>What You Get</h3>
+        <ul>
+          <li>Apple Watch Series 9</li>
+          <li>Sport Band</li>
+          <li>Magnetic fast charger cable</li>
+          <li>Original box and manual</li>
+        </ul>
+      </div>
+
+      <div class="sect">
+        <h3>How To Participate</h3>
+        <p>
+          1. Click Buy Now and log in with Google.<br>
+          2. Choose a payment method (EasyPaisa / Bank Transfer / Binance).<br>
+          3. Fill in your details and send the payment.<br>
+          4. Upload your payment screenshot.<br>
+          5. After verification your entry is confirmed and the winner is announced on this website.
+        </p>
+      </div>
+
+      <div class="sect">
+        <h3>Good To Know</h3>
+        <ul>
+          <li>One Gmail account can buy this product only once.</li>
+          <li>This draw is available only in Pakistan.</li>
+          <li>A fake screenshot will lead to entry cancellation.</li>
+        </ul>
+      </div>
+
+      <!-- ===== BUY NOW ===== -->
+      <button class="btn" id="buy">Buy Now</button>
+      <div id="flow"></div>
+
+    </div>
+  </main>
+
+  <div class="overlay" id="overlay" style="display:none"></div>
+
+  <footer>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms</a>
+    <a href="rules.html">Lucky Draw Rules</a>
+    <a href="refund.html">Refund Policy</a>
+  </footer>
+
+  <script>
+    // ===== SETTINGS =====
+    var POST_FILE = "apple-watch.html";   // is post ki file ka naam (post.json ke "file" jaisa)
+    var SUPABASE_URL = "https://jjqgsltolbngsprwhfpe.supabase.co";
+    var SUPABASE_KEY = "sb_publishable_Es7DzPvHJL_EX3M0AL7wPw_fA8cU6Vk";
+
+    // ===== PAYMENT DETAILS (yahan edit karein) =====
+    var PAYMENT = {
+      "EasyPaisa": {
+        "Name": "Syed Zaid Javed",
+        "EasyPaisa Number": "03137877363"
+      },
+      "Bank Transfer": {
+        "Account Title": "YAHAN_TITLE",
+        "Bank": "YAHAN_BANK_NAME",
+        "Account Number": "YAHAN_ACCOUNT_NO"
+      },
+      "Binance": {
+        "Binance Pay ID": "YAHAN_BINANCE_ID",
+        "USDT Address": "YAHAN_USDT_ADDRESS",
+        "Network": "TRC20"
+      }
+    };
+
+    // ===== CITIES =====
+    var CITIES = ["Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad","Multan","Peshawar","Quetta","Hyderabad","Sialkot","Gujranwala","Bahawalpur","Sargodha","Sukkur","Larkana","Abbottabad","Mardan","Gujrat","Sahiwal","Jhelum","Sheikhupura","Rahim Yar Khan","Mirpur","Muzaffarabad","Gilgit","Other"];
+
+    var sb = null, user = null, bought = {};
+    var p = { participants: 0, price: "", expireIn: "", winnerIn: "", winner: "" };
+    var id = POST_FILE.replace(".html", "");
+    var data = {};
+    function $(x) { return document.getElementById(x); }
+
+    function keysSet() {
+      return SUPABASE_URL.indexOf("http") === 0 && SUPABASE_KEY.indexOf("YAHAN") < 0;
+    }
+
+    // ===== LOGIN =====
+    function doLogin() {
+      if (!sb) { alert("Login is loading, please try again in a moment."); return; }
+      sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.href } });
+    }
+    function drawAuth() {
+      var el = $("auth");
+      if (user) {
+        el.innerHTML = '<span>' + user.email + '</span> <button id="lo">Logout</button>';
+        $("lo").onclick = function () { sb.auth.signOut().then(function () { location.reload(); }); };
+      } else {
+        el.innerHTML = '<button id="li">Login</button>';
+        $("li").onclick = doLogin;
+      }
+    }
+
+    // ===== LOAD POST INFO FROM post.json =====
+    fetch("post.json?v=" + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        (Array.isArray(d) ? d : [d]).forEach(function (x) { if (x.file === POST_FILE) p = x; });
+        fillPost();
+      })
+      .catch(function (e) { console.error(e); });
+
+    function fillPost() {
+      $("pcount").textContent = "Participate • " + p.participants;
+      $("pprice").textContent = "Price " + p.price;
+      $("pexp").textContent = p.expireIn;
+      $("pwin").textContent = p.winnerIn;
+      if (p.winner) {
+        $("content").classList.add("blur");
+        $("overlay").style.display = "flex";
+        $("overlay").innerHTML = '<div>🏆🎉🎊<h1>Winner</h1><h2>' + p.winner + '</h2><p>Congratulations!</p><a href="index.html">Back to Home</a></div>';
+        $("buy").style.display = "none";
+      }
+    }
+
+    // ===== PHOTO DOTS =====
+    var sl = $("slider");
+    sl.addEventListener("scroll", function () {
+      var n = Math.round(sl.scrollLeft / sl.clientWidth);
+      document.querySelectorAll("#dots i").forEach(function (d, i) { d.className = (i === n) ? "on" : ""; });
+    });
+
+    // ===== PROCESSING MESSAGE =====
+    function showProcessing() {
+      $("buy").style.display = "none";
+      $("flow").innerHTML = '<div class="box">✅ Your payment is <b>' + (bought[id] || "pending") + '</b>. Processing... We will contact you after verification.</div>';
+    }
+    window.onAuthReady = function () { if (bought[id]) showProcessing(); };
+
+    // ===== BUY NOW =====
+    $("buy").onclick = function () {
+      if (!keysSet()) { alert("Supabase keys are not set."); return; }
+      if (!sb) { alert("Login is loading, please try again in a moment."); return; }
+      if (!user) { doLogin(); return; }
+      if (bought[id]) { showProcessing(); return; }
+      $("buy").style.display = "none";
+      step1();
+    };
+
+    // ===== STEP 1: PAYMENT METHOD =====
+    function step1() {
+      $("flow").innerHTML =
+        '<div class="box"><h3>Select Payment Method</h3>' +
+        Object.keys(PAYMENT).map(function (m) { return '<button class="method" data-m="' + m + '">' + m + '</button>'; }).join("") +
+        '</div>';
+      document.querySelectorAll(".method").forEach(function (b) {
+        b.onclick = function () { data.method = b.dataset.m; step2(); };
+      });
+    }
+
+    // ===== STEP 2: YOUR DETAILS =====
+    function step2() {
+      $("flow").innerHTML =
+        '<div class="box"><h3>' + data.method + ' - Your Details</h3>' +
+        '<label>Name</label><input id="f_name">' +
+        '<label>Location</label><select id="f_loc"><option>Pakistan</option></select>' +
+        '<p class="small">This is available only in Pakistan.</p>' +
+        '<label>City</label><select id="f_city"><option value="">Select city</option>' +
+          CITIES.map(function (c) { return '<option>' + c + '</option>'; }).join("") + '</select>' +
+        '<label>Home Address</label><textarea id="f_addr"></textarea>' +
+        '<label>Phone Number</label><input id="f_phone" type="tel" placeholder="03XXXXXXXXX">' +
+        '<button class="btn" style="margin-top:14px" id="next" disabled>Next →</button></div>';
+
+      var ids = ["f_name", "f_city", "f_addr", "f_phone"];
+      function check() {
+        var ok = ids.every(function (i) { return $(i).value.trim(); }) && /^03[0-9]{9}$/.test($("f_phone").value.trim());
+        $("next").disabled = !ok;
+      }
+      ids.forEach(function (i) { $(i).addEventListener("input", check); $(i).addEventListener("change", check); });
+      $("next").onclick = function () {
+        data.name = $("f_name").value.trim();
+        data.city = $("f_city").value;
+        data.address = $("f_addr").value.trim();
+        data.phone = $("f_phone").value.trim();
+        step3();
+      };
+    }
+
+    // ===== STEP 3: SEND PAYMENT + SCREENSHOT =====
+    function step3() {
+      var info = Object.keys(PAYMENT[data.method]).map(function (k) {
+        return '<p><b>' + k + ':-</b> ' + PAYMENT[data.method][k] + '</p>';
+      }).join("");
+      $("flow").innerHTML =
+        '<div class="box"><h3>Send Payment Here</h3>' + info +
+        '<p>Amount: <b>' + p.price + '</b></p><hr>' +
+        '<h4>Screenshot Required</h4>' +
+        '<p class="small">After sending the payment, upload the screenshot. The process will not be completed without it.</p>' +
+        '<input type="file" id="shot" accept="image/*">' +
+        '<button class="btn" style="margin-top:14px" id="done" disabled>Done</button>' +
+        '<p id="msg" class="small"></p></div>';
+      $("shot").onchange = function () { $("done").disabled = !$("shot").files.length; };
+      $("done").onclick = submit;
+    }
+
+    // ===== SUBMIT =====
+    async function submit() {
+      var file = $("shot").files[0], msg = $("msg");
+      if (file.size > 5 * 1024 * 1024) { msg.textContent = "Screenshot must be smaller than 5 MB."; return; }
+      $("done").disabled = true;
+      msg.textContent = "Uploading...";
+
+      var path = user.id + "/" + id + "-" + Date.now() + "." + file.name.split(".").pop();
+      var up = await sb.storage.from("payment-screenshots").upload(path, file);
+      if (up.error) { msg.textContent = "Upload failed: " + up.error.message; $("done").disabled = false; return; }
+
+      var r = await sb.from("purchases").insert({
+        user_id: user.id, email: user.email, post_id: id, payment_method: data.method,
+        account_name: data.name, city: data.city, address: data.address, phone: data.phone,
+        screenshot_path: path
+      });
+      if (r.error) {
+        msg.textContent = (r.error.code === "23505") ? "You have already purchased this product." : "Error: " + r.error.message;
+        return;
+      }
+      bought[id] = "pending";
+      showProcessing();
+    }
+  </script>
+
+  <script type="module">
+  async function loadSupabase() {
+    var urls = [
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm",
+      "https://esm.sh/@supabase/supabase-js@2",
+      "https://unpkg.com/@supabase/supabase-js@2/dist/module/index.js"
+    ];
+    for (const u of urls) { try { return await import(u); } catch (e) {} }
+    return null;
   }
-}catch(e){console.error(e);}
-drawAuth(); if(window.onAuthReady) window.onAuthReady();
-</script></body></html>
+  try {
+    if (keysSet()) {
+      const m = await loadSupabase();
+      if (m) {
+        sb = m.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const r = await sb.auth.getUser();
+        user = r.data.user || null;
+        if (user) {
+          const p = await sb.from("purchases").select("post_id,status").eq("user_id", user.id);
+          (p.data || []).forEach(function (x) { bought[x.post_id] = x.status; });
+        }
+      }
+    }
+  } catch (e) { console.error(e); }
+  drawAuth();
+  if (window.onAuthReady) window.onAuthReady();
+</script>
+</body>
+</html>
