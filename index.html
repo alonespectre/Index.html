@@ -234,7 +234,10 @@
       var id = (p.file || "").replace(".html", "");
       var label = "Buy Now", cls = "btn";
       if (p.winner) { label = "Winner Announced"; cls = "btn gray"; }
-      else if (bought[id]) { label = "Processing"; cls = "btn gray"; }
+      else if (bought[id]) {
+  label = bought[id] === "approved" ? "Purchased ✅" : bought[id] === "rejected" ? "Rejected ❌" : "Processing";
+  cls = "btn gray";
+      }
 
       var timers = p.winner
         ? '<div class="tpill closed"><span class="ico">⌛</span> Entries Closed</div>' +
