@@ -136,7 +136,23 @@
     }
     @keyframes badgeMove { 0%{background-position:0% 0} 100%{background-position:200% 0} }
     @keyframes pulseGreen { 0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.6)} 50%{box-shadow:0 0 0 8px rgba(34,197,94,0)} }
-    .wtag { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,.7); color: #fff; padding: 6px; font-size: 13px; }
+    .card.won { box-shadow: 0 0 0 2px #f59e0b, 0 8px 24px rgba(245,158,11,.4); }
+    .wtag {
+      position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 8px 6px; color: #3b2a00; text-align: left;
+      background: linear-gradient(90deg, #fde047, #f59e0b, #fde047); background-size: 200% 100%;
+      animation: goldMove 3s linear infinite; box-shadow: 0 -4px 14px rgba(245,158,11,.5);
+    }
+    .wtag small { display: block; font-size: 9px; letter-spacing: 3px; font-weight: 800; opacity: .8; }
+    .wtag b { display: block; font-size: 14px; font-weight: 800; max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .wtag .crown { font-size: 18px; animation: bounce 1.2s ease-in-out infinite; }
+    .tpill.closed { background: linear-gradient(135deg, #475569, #1e293b); }
+    .tpill.closed .ico { animation: spin 4s linear infinite; }
+    .tpill.announced {
+      color: #3b2a00; background: linear-gradient(90deg, #fde047, #f59e0b, #fde047); background-size: 200% 100%;
+      animation: goldMove 3s linear infinite;
+    }
+    .tpill.announced .ico { animation: bounce 1.2s ease-in-out infinite; }
     .card h3 { margin: 10px 0 2px; font-size: 16px; }
     .price { color: #e11d48; font-weight: 800; margin: 4px 0; }
 
@@ -220,22 +236,29 @@
       if (p.winner) { label = "Winner Announced"; cls = "btn gray"; }
       else if (bought[id]) { label = "Processing"; cls = "btn gray"; }
 
+      var timers = p.winner
+        ? '<div class="tpill closed"><span class="ico">⌛</span> Entries Closed</div>' +
+          '<div class="tpill announced"><span class="ico">🏆</span> Winner Announced 🎊</div>'
+        : '<div class="tpill expire"><span class="ico">⏳</span> Expires in: ' + p.expireIn + '</div>' +
+          '<div class="tpill winner"><span class="ico">🏆</span> Winner Announce in: ' + p.winnerIn + '</div>';
+
+      var winnerTag = p.winner
+        ? '<div class="wtag"><span class="crown">👑</span><div><small>WINNER</small><b>' + p.winner + '</b></div><span class="crown">🎉</span></div>'
+        : '';
+
       var a = document.createElement("a");
-      a.className = "card";
+      a.className = "card" + (p.winner ? " won" : "");
       a.href = p.file || "#";
       a.style.animationDelay = (index * 0.08) + "s";
       a.innerHTML =
         '<div class="imgwrap">' +
           '<span class="badge">🎉 Participate • ' + p.participants + '</span>' +
           '<img src="' + (p.image || "") + '" alt="">' +
-          (p.winner ? '<div class="wtag">🏆 Winner ' + p.winner + '</div>' : '') +
+          winnerTag +
         '</div>' +
         '<h3>' + (p.title || "") + '</h3>' +
         '<p class="price">Price ' + p.price + '</p>' +
-        '<div class="timer-row">' +
-          '<div class="tpill expire"><span class="ico">⏳</span> Expires in: ' + p.expireIn + '</div>' +
-          '<div class="tpill winner"><span class="ico">🏆</span> Winner Announce in: ' + p.winnerIn + '</div>' +
-        '</div>' +
+        '<div class="timer-row">' + timers + '</div>' +
         '<span class="' + cls + '">' + label + '</span>';
       return a;
     }
