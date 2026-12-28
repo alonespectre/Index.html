@@ -1,0 +1,21 @@
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#111}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:5}
+header a{font-weight:bold;font-size:20px;color:#16a34a;text-decoration:none}#auth{font-size:12px}#auth button{padding:6px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:12px;max-width:1000px;margin:auto}
+.card{border:1px solid #eee;border-radius:10px;padding:8px;text-align:center;box-shadow:0 1px 4px #0001}
+.imgwrap{position:relative}.imgwrap img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.badge{position:absolute;top:6px;left:6px;background:#16a34a;color:#fff;font-size:12px;padding:4px 8px;border-radius:6px}
+.badge.static{position:static;display:inline-block;margin-top:8px}
+.wtag{position:absolute;bottom:0;left:0;right:0;background:#000a;color:#fff;padding:6px;font-size:13px;border-radius:0 0 8px 8px}
+.price{color:#d00;font-weight:bold}.small{font-size:12px;color:#666}.center{text-align:center}
+.btn{display:inline-block;background:#16a34a;color:#fff;border:0;padding:10px 16px;border-radius:8px;text-decoration:none;cursor:pointer;font-size:15px}
+.btn.gray{background:#999}.btn.big{width:100%;margin-top:12px}.btn:disabled{background:#bbb;cursor:not-allowed}
+main{max-width:600px;margin:auto;padding:12px}
+.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px}.slider img{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.box{border:1px solid #ddd;border-radius:12px;padding:16px;margin-top:16px;background:#fff;box-shadow:0 4px 16px #0002;animation:up .3s}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+label{display:block;margin-top:10px;font-weight:bold;font-size:14px}input,select,textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:15px}
+.method{display:block;width:100%;padding:14px;margin-top:10px;border:1px solid #16a34a;background:#fff;border-radius:8px;font-size:16px}
+.blur{filter:blur(10px);pointer-events:none;user-select:none}
+.overlay{position:fixed;inset:0;background:#fffc;display:flex;align-items:center;justify-content:center;text-align:center;z-index:50;font-size:40px}
+.overlay a{font-size:16px;color:#16a34a}footer{text-align:center;padding:20px;font-size:13px}footer a{margin:0 6px;color:#555}
